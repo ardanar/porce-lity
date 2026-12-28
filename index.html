@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Porcelity — Turkish Delight Serisi</title>
+    <meta name="description" content="Rengini sırından değil, kendi bünyesinden alan porselen. Porcelity Turkish Delight renkli bünye koleksiyonu." />
+    <meta name="theme-color" content="#2b0710" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="preload" as="image" href="/img/cover.webp" />
+  </head>
+  <body class="is-loading">
+    <!-- Preloader -->
+    <div class="loader" aria-hidden="true">
+      <div class="loader__inner">
+        <div class="loader__mark"><span class="logo-m logo-m--mark"></span><span class="logo-m logo-m--mark loader__fill"></span></div>
+        <span class="logo-m logo-m--word loader__word"></span>
+        <p class="loader__count"><span class="js-count">0</span></p>
+      </div>
+    </div>
+
+    <div class="grain" aria-hidden="true"></div>
+    <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"><em class="cursor__label"></em></span></div>
+    <div class="progress" aria-hidden="true"><span></span></div>
+
+    <header class="nav">
+      <a href="#top" class="nav__logo" data-magnetic aria-label="Porce-lity ana sayfa" data-i18n-aria-label="a0"><span class="logo-m logo-m--mark"></span><span class="logo-m logo-m--word"></span></a>
+      <nav class="nav__links" aria-label="Ana menü" data-i18n-aria-label="a1">
+        <a href="#manifesto">Manifesto</a>
+        <a href="#kesit" data-i18n="t0">Kesit</a>
+        <a href="#karistir" data-i18n="t28">Karıştır</a>
+        <a href="#koleksiyon" data-i18n="t1">Koleksiyon</a>
+        <a href="#galeri" data-i18n="t2">Galeri</a>
+        <a href="#atolye" data-i18n="t3">Atölye</a>
+        <a href="#kapaklar" data-i18n="t4">Kapaklar</a>
+      </nav>
+      <div class="nav__right">
+        <button class="nav__lang js-lang" data-magnetic aria-label="Switch to English">EN</button>
+        <a href="#iletisim" class="nav__cta" data-magnetic data-i18n="t5">İletişim</a>
+      </div>
+      <button class="nav__burger" aria-label="Menüyü aç" data-i18n-aria-label="a2" aria-expanded="false"><span></span><span></span></button>
+    </header>
+
+    <div class="menu" aria-hidden="true">
+      <a href="#manifesto">Manifesto</a>
+      <a href="#kesit" data-i18n="t0">Kesit</a>
+      <a href="#karistir" data-i18n="t28">Karıştır</a>
+      <a href="#koleksiyon" data-i18n="t1">Koleksiyon</a>
+      <a href="#galeri" data-i18n="t2">Galeri</a>
+      <a href="#atolye" data-i18n="t3">Atölye</a>
+      <a href="#kapaklar" data-i18n="t4">Kapaklar</a>
+      <a href="#iletisim" data-i18n="t5">İletişim</a>
+      <button class="menu__lang js-lang">EN</button>
+    </div>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero">
+        <span class="logo-m logo-m--mark hero__mark" aria-hidden="true"></span>
+        <div class="hero__text">
+          <p class="eyebrow hero__eyebrow"><span data-i18n="t6">Turkish Delight Serisi</span><span data-i18n="t7">Renkli Bünye Koleksiyonu</span></p>
+          <h1 class="hero__title js-split-lines" data-i18n="t8">Rengini sırından değil, <em>kendi bünyesinden</em> alan porselen.</h1>
+          <div class="hero__meta">
+            <a href="#koleksiyon" class="btn" data-magnetic data-cursor="Keşfet" data-i18n-cursor="a20"><span data-i18n="t9">Koleksiyonu keşfet</span><i>→</i></a>
+            <p class="hero__note" data-i18n="t10">Beş renk.<br />Tek bir ilke.</p>
+          </div>
+        </div>
+        <figure class="hero__media" data-cursor="Porcelity">
+          <div class="hero__frame"><img src="/img/cover.webp" alt="Porcelity logolu gül rengi porselen tabak kesiti" data-i18n-alt="a7" /></div>
+          <img src="/img/plate-mavi.webp" alt="" class="hero__float hero__float--1" data-depth="1.4" />
+          <img src="/img/plate-fistik.webp" alt="" class="hero__float hero__float--2" data-depth="0.8" />
+          <img src="/img/plate-nar.webp" alt="" class="hero__float hero__float--3" data-depth="1.8" />
+        </figure>
+        <div class="hero__scroll"><span data-i18n="t11">Kaydır</span><i></i></div>
+      </section>
+
+      <!-- MARQUEE -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Gül</span><i class="logo-m logo-m--mark"></i><span>Mavi Rüya</span><i class="logo-m logo-m--mark"></i><span>Karadut</span><i class="logo-m logo-m--mark"></i><span>Nar</span><i class="logo-m logo-m--mark"></i><span>Fıstık</span><i class="logo-m logo-m--mark"></i>
+          <span>Gül</span><i class="logo-m logo-m--mark"></i><span>Mavi Rüya</span><i class="logo-m logo-m--mark"></i><span>Karadut</span><i class="logo-m logo-m--mark"></i><span>Nar</span><i class="logo-m logo-m--mark"></i><span>Fıstık</span><i class="logo-m logo-m--mark"></i>
+        </div>
+      </div>
+
+      <!-- MANIFESTO -->
+      <section class="manifesto" id="manifesto">
+        <p class="eyebrow">01 — Manifesto</p>
+        <h2 class="manifesto__q" data-i18n="t20">Tabağınız rengini <em>nereden alıyor?</em></h2>
+        <p class="manifesto__body js-words" data-i18n="t21">
+          Sofralarımızı süsleyen canlı renkler ve desenler, dijital baskı teknolojisinde kimi zaman ağır metal bileşikleriyle elde edilir.
+          Porcelity'de renk, doğrudan porselenin kendi bünyesine kazandırılır.
+        </p>
+        <div class="manifesto__plates">
+          <img src="/img/plate-mavi.webp" alt="" class="mp mp--1" />
+          <img src="/img/plate-fistik.webp" alt="" class="mp mp--2" />
+          <img src="/img/plate-nar.webp" alt="" class="mp mp--3" />
+        </div>
+      </section>
+
+      <!-- KESIT (cross-section) -->
+      <section class="kesit" id="kesit">
+        <div class="kesit__pin">
+          <div class="kesit__head">
+            <p class="eyebrow" data-i18n="t12">02 — Kesit</p>
+            <h2 data-i18n="t22">Gözünüz rengi görür. <em>Peki, içeriğini?</em></h2>
+          </div>
+
+          <div class="kesit__stage">
+            <svg class="kesit__svg" viewBox="0 36 600 120" role="img" aria-label="Tabak kesiti: klasik renkli sır ile Porcelity renkli bünye karşılaştırması" data-i18n-aria-label="a6">
+              <defs>
+                <path id="body" d="M14 66 Q14 56 26 56 L44 56 Q96 58 140 104 Q148 112 160 112 L440 112 Q452 112 460 104 Q504 58 556 56 L574 56 Q586 56 586 66 Q586 74 574 74 L560 74 Q512 78 470 120 Q462 128 450 128 L432 128 L426 140 L410 140 L404 128 L196 128 L190 140 L174 140 L168 128 L150 128 Q138 128 130 120 Q88 78 40 74 L26 74 Q14 74 14 66 Z" />
+                <clipPath id="bodyClip"><use href="#body" /></clipPath>
+                <pattern id="speck" width="9" height="9" patternUnits="userSpaceOnUse">
+                  <circle cx="2" cy="3" r=".7" fill="rgba(0,0,0,.18)" /><circle cx="7" cy="7" r=".5" fill="rgba(255,255,255,.18)" />
+                </pattern>
+                <linearGradient id="gloss" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0" stop-color="#fff" stop-opacity=".55" /><stop offset="1" stop-color="#fff" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <g clip-path="url(#bodyClip)">
+                <rect class="ks-white" x="0" y="0" width="600" height="200" fill="#efe7da" />
+                <rect class="ks-fill" x="0" y="0" width="600" height="200" fill="#9a5a63" />
+                <rect x="0" y="0" width="600" height="200" fill="url(#speck)" />
+              </g>
+              <path class="ks-glaze" d="M14 66 Q14 56 26 56 L44 56 Q96 58 140 104 Q148 112 160 112 L440 112 Q452 112 460 104 Q504 58 556 56 L574 56 Q586 56 586 66" fill="none" stroke="#c0392b" stroke-width="5" stroke-linecap="round" />
+              <path class="ks-clear" d="M14 66 Q14 56 26 56 L44 56 Q96 58 140 104 Q148 112 160 112 L440 112 Q452 112 460 104 Q504 58 556 56 L574 56 Q586 56 586 66" fill="none" stroke="url(#gloss)" stroke-width="3" stroke-linecap="round" />
+              <path class="ks-outline" d="M14 66 Q14 56 26 56 L44 56 Q96 58 140 104 Q148 112 160 112 L440 112 Q452 112 460 104 Q504 58 556 56 L574 56 Q586 56 586 66 Q586 74 574 74 L560 74 Q512 78 470 120 Q462 128 450 128 L432 128 L426 140 L410 140 L404 128 L196 128 L190 140 L174 140 L168 128 L150 128 Q138 128 130 120 Q88 78 40 74 L26 74 Q14 74 14 66 Z" fill="none" stroke="currentColor" stroke-width="1.2" />
+            </svg>
+
+            <div class="kesit__labels">
+              <div class="ks-label ks-label--a">
+                <span class="ks-dot" style="--c:#c0392b"></span>
+                <div><b data-i18n="t23">Klasik yöntem</b><p data-i18n="t24">Beyaz bünye, üstünde renkli sır ya da dijital baskı. Renk yalnızca yüzeyde; gıdayla temas eden katmanda.</p></div>
+              </div>
+              <div class="ks-label ks-label--b">
+                <span class="ks-dot" style="--c:#9a5a63"></span>
+                <div><b>Porcelity</b><p data-i18n="t25">Renk, porselenin kendi bünyesine kazandırılır. Üstte yalnızca şeffaf sır. Sadece yüzeyi değil, tamamı renkli.</p></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="kesit__steps">
+            <span class="is-active" data-i18n="t0">Kesit</span><span data-i18n="t26">Yüzey</span><span data-i18n="t27">Bünye</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- KARISTIR (mix) -->
+      <section class="mix" id="karistir">
+        <div class="mix__text">
+          <p class="eyebrow" data-i18n="t29">03 — Karıştır</p>
+          <h2 class="js-split-lines" data-i18n="t30">Rengi hamura <em>siz katın.</em></h2>
+          <p class="mix__lead" data-i18n="t31">Porcelity'de renk yüzeye sürülmez, hamurun içine karışır. Pigmenti beyaz porselen hamurunun üzerinde gezdirerek kendiniz karıştırın.</p>
+          <div class="swatches mix__swatches" role="radiogroup" aria-label="Renk seçimi" data-i18n-aria-label="a3">
+            <button role="radio" aria-checked="true" class="is-active" data-color="#9a5a63" style="--c:#9a5a63" aria-label="Gül"></button>
+            <button role="radio" aria-checked="false" data-color="#8fb0d8" style="--c:#8fb0d8" aria-label="Mavi Rüya"></button>
+            <button role="radio" aria-checked="false" data-color="#3a3b3a" style="--c:#3a3b3a" aria-label="Karadut"></button>
+            <button role="radio" aria-checked="false" data-color="#c4687a" style="--c:#c4687a" aria-label="Nar"></button>
+            <button role="radio" aria-checked="false" data-color="#62774b" style="--c:#62774b" aria-label="Fıstık"></button>
+          </div>
+          <div class="mix__meter"><span class="mix__label" data-i18n="t32">Karışım</span><b class="js-mix-pct">%0</b></div>
+          <div class="mix__actions">
+            <button class="btn btn--wine js-mix-auto" data-magnetic><span data-i18n="t33">Benim yerime karıştır</span><i>↻</i></button>
+            <button class="mix__reset js-mix-reset" data-i18n="t34">Yeniden karıştır ↺</button>
+          </div>
+          <p class="mix__done" data-i18n="t35"><b>Renk artık bünyede.</b> Karıştırdığınız hamur, baştan sona aynı renkte bir tabağa dönüştü.</p>
+        </div>
+        <div class="mix__stage">
+          <canvas class="js-mix" role="img" aria-label="Porselen hamuru ve pigment: imleçle karıştırılır" data-i18n-aria-label="a5"></canvas>
+          <p class="mix__hint" data-i18n="t36">İmleç ya da parmakla karıştırın</p>
+        </div>
+      </section>
+
+      <!-- KOLEKSIYON (horizontal) -->
+      <section class="koleksiyon" id="koleksiyon">
+        <div class="kol__pin">
+          <div class="kol__intro">
+            <p class="eyebrow" data-i18n="t13">04 — Koleksiyon</p>
+            <h2>Turkish <em>Delight</em></h2>
+            <p data-i18n="t37">Lokumun beş tonundan ilham alan, renkli bünye porselen serisi. Kaydırın; her renk kendi odasında.</p>
+          </div>
+          <div class="kol__track">
+            <article class="kol__panel" data-bg="#f6ecdd" data-fg="#6e1e2e" data-accent="#9a5a63">
+              <span class="kol__ghost">Gül</span>
+              <div class="kol__visual">
+                <div class="kol__swatch" style="background-image:url(/img/gul-texture.webp)"></div>
+                <img src="/img/plate-gul.webp" alt="Gül rengi düz tabak" data-i18n-alt="a8" class="kol__plate" data-cursor="Gül" />
+              </div>
+              <div class="kol__info">
+                <span class="kol__num">01 / 05</span>
+                <h3>Gül</h3>
+                <p class="kol__line" data-i18n="t38">Rengini sırından değil, kendi bünyesinden alan porselen.</p>
+                <dl><div><dt data-i18n="t43">Ton</dt><dd data-i18n="t44">Kurutulmuş gül</dd></div><div><dt data-i18n="t26">Yüzey</dt><dd data-i18n="t49">Şeffaf sır</dd></div></dl>
+              </div>
+            </article>
+            <article class="kol__panel" data-bg="#213e92" data-fg="#f6ecdd" data-accent="#9dbbdf">
+              <span class="kol__ghost">Mavi Rüya</span>
+              <div class="kol__visual">
+                <div class="kol__band"></div>
+                <img src="/img/plate-mavi.webp" alt="Mavi Rüya rengi düz tabak" data-i18n-alt="a9" class="kol__plate" data-cursor="Mavi Rüya" />
+              </div>
+              <div class="kol__info">
+                <span class="kol__num">02 / 05</span>
+                <h3>Mavi Rüya</h3>
+                <p class="kol__line" data-i18n="t39">Sadece yüzeyi değil, tamamı renkli.</p>
+                <dl><div><dt data-i18n="t43">Ton</dt><dd data-i18n="t45">Sabah göğü</dd></div><div><dt data-i18n="t26">Yüzey</dt><dd data-i18n="t49">Şeffaf sır</dd></div></dl>
+              </div>
+            </article>
+            <article class="kol__panel" data-bg="#28282b" data-fg="#f6ecdd" data-accent="#4a4d4a">
+              <span class="kol__ghost">Karadut</span>
+              <div class="kol__visual">
+                <img src="/img/plate-karadut.webp" alt="Karadut rengi düz tabak" data-i18n-alt="a10" class="kol__plate" data-cursor="Karadut" />
+              </div>
+              <div class="kol__info">
+                <span class="kol__num">03 / 05</span>
+                <h3>Karadut</h3>
+                <p class="kol__line" data-i18n="t40">Gözünüz rengi görür. Peki, içeriğini?</p>
+                <dl><div><dt data-i18n="t43">Ton</dt><dd data-i18n="t46">Gece meyvesi</dd></div><div><dt data-i18n="t26">Yüzey</dt><dd data-i18n="t49">Şeffaf sır</dd></div></dl>
+              </div>
+            </article>
+            <article class="kol__panel" data-bg="#8e3346" data-fg="#f6ecdd" data-accent="#d17a8a">
+              <span class="kol__ghost">Nar</span>
+              <div class="kol__visual">
+                <div class="kol__swatch kol__swatch--nar" style="background-image:url(/img/nar-texture.webp)"></div>
+                <img src="/img/plate-nar.webp" alt="Nar rengi tabak, alttan görünüm" data-i18n-alt="a11" class="kol__plate" data-cursor="Nar" />
+              </div>
+              <div class="kol__info">
+                <span class="kol__num">04 / 05</span>
+                <h3>Nar</h3>
+                <p class="kol__line" data-i18n="t41">Çünkü rengin nereden geldiği, en az nasıl göründüğü kadar önemlidir.</p>
+                <dl><div><dt data-i18n="t43">Ton</dt><dd data-i18n="t47">Olgun nar</dd></div><div><dt data-i18n="t26">Yüzey</dt><dd data-i18n="t49">Şeffaf sır</dd></div></dl>
+              </div>
+            </article>
+            <article class="kol__panel" data-bg="#3f4a33" data-fg="#f6ecdd" data-accent="#7c9461">
+              <span class="kol__ghost">Fıstık</span>
+              <div class="kol__visual">
+                <img src="/img/plate-fistik.webp" alt="Fıstık rengi düz tabak" data-i18n-alt="a12" class="kol__plate" data-cursor="Fıstık" />
+              </div>
+              <div class="kol__info">
+                <span class="kol__num">05 / 05</span>
+                <h3>Fıstık</h3>
+                <p class="kol__line" data-i18n="t42">Tabağınıza renk kattık. Sırına boya katmadık.</p>
+                <dl><div><dt data-i18n="t43">Ton</dt><dd data-i18n="t48">Antep fıstığı</dd></div><div><dt data-i18n="t26">Yüzey</dt><dd data-i18n="t49">Şeffaf sır</dd></div></dl>
+              </div>
+            </article>
+          </div>
+          <div class="kol__dots"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </section>
+
+      <!-- GALERI (drag) -->
+      <section class="galeri" id="galeri" data-cursor="Sürükle" data-i18n-cursor="a21">
+        <div class="galeri__grid"></div>
+        <div class="galeri__title">
+          <p class="eyebrow" data-i18n="t14">05 — Galeri</p>
+          <h2 data-i18n="t50">Sofraya <em>yakından</em> bakın.</h2>
+          <p class="galeri__hint" data-i18n="t51">Sürükleyin · Tıklayıp büyütün</p>
+        </div>
+      </section>
+
+      <!-- ATOLYE (3D) -->
+      <section class="atolye" id="atolye">
+        <div class="atolye__text">
+          <p class="eyebrow" data-i18n="t15">06 — Atölye</p>
+          <h2 data-i18n="t52">Elinize alın, <em>çevirin.</em></h2>
+          <p data-i18n="t53">Tabağı sürükleyerek döndürün, rengini ve formunu değiştirin. Her açıdan aynı renk — çünkü renk yüzeyde değil, bünyede.</p>
+
+          <div class="atolye__group">
+            <span class="atolye__label" data-i18n="t54">Renk — <b class="js-color-name">Gül</b></span>
+            <div class="swatches" role="radiogroup" aria-label="Renk seçimi" data-i18n-aria-label="a3">
+              <button role="radio" aria-checked="true" class="is-active" data-color="#9a5a63" data-name="Gül" style="--c:#9a5a63" aria-label="Gül"></button>
+              <button role="radio" aria-checked="false" data-color="#8fb0d8" data-name="Mavi Rüya" style="--c:#8fb0d8" aria-label="Mavi Rüya"></button>
+              <button role="radio" aria-checked="false" data-color="#2f302f" data-name="Karadut" style="--c:#2f302f" aria-label="Karadut"></button>
+              <button role="radio" aria-checked="false" data-color="#c4687a" data-name="Nar" style="--c:#c4687a" aria-label="Nar"></button>
+              <button role="radio" aria-checked="false" data-color="#62774b" data-name="Fıstık" style="--c:#62774b" aria-label="Fıstık"></button>
+            </div>
+          </div>
+          <div class="atolye__group">
+            <span class="atolye__label">Form</span>
+            <div class="forms">
+              <button class="is-active" data-form="flat" data-i18n="t55">Düz tabak</button>
+              <button data-form="deep" data-i18n="t56">Derin tabak</button>
+              <button data-form="bowl" data-i18n="t57">Kase</button>
+            </div>
+          </div>
+        </div>
+        <div class="atolye__canvas" data-cursor="Sürükle" data-i18n-cursor="a21">
+          <canvas class="js-plate3d"></canvas>
+          <p class="atolye__hint" data-i18n="t58">Sürükle · Döndür</p>
+        </div>
+      </section>
+
+      <!-- MALZEME -->
+      <section class="malzeme">
+        <div class="malzeme__grid">
+          <figure class="mz mz--1"><div class="mz__img" style="background-image:url(/img/gul-powder.webp)"></div><figcaption>Pigment</figcaption></figure>
+          <figure class="mz mz--2"><div class="mz__img" style="background-image:url(/img/nar-texture.webp)"></div><figcaption data-i18n="t59">Hamur</figcaption></figure>
+          <figure class="mz mz--3"><img src="/img/plate-gul.webp" alt="" /><figcaption>Form</figcaption></figure>
+        </div>
+        <div class="malzeme__text">
+          <p class="eyebrow" data-i18n="t16">07 — Malzeme</p>
+          <h2 class="js-split-lines" data-i18n="t60">Renk, şekil almadan önce <em>hamurun içindedir.</em></h2>
+          <p data-i18n="t61">Bu yaklaşım sayesinde gıdayla temas eden yüzeyde ağır metaller içeren dijital baskı ve renklendirici sır boyası kullanımına ihtiyaç duymuyoruz.</p>
+        </div>
+      </section>
+
+      <!-- KAPAKLAR (fan) -->
+      <section class="kapaklar" id="kapaklar">
+        <div class="kap__pin">
+          <div class="kap__head">
+            <p class="eyebrow" data-i18n="t17">08 — Kapaklar</p>
+            <h2 data-i18n="t62">Turkish Delight <em>/ Serisi</em></h2>
+          </div>
+          <div class="kap__stage">
+            <button class="kap__card" data-full="/img/kapak-1.webp" data-name="Porcelity"><img src="/img/kapak-1.webp" alt="Porcelity kapak" data-i18n-alt="a13" /></button>
+            <button class="kap__card" data-full="/img/kapak-2.webp" data-name="Gül"><img src="/img/kapak-2.webp" alt="Gül kapağı" data-i18n-alt="a14" /></button>
+            <button class="kap__card" data-full="/img/kapak-3.webp" data-name="Mavi Rüya"><img src="/img/kapak-3.webp" alt="Mavi Rüya kapağı" data-i18n-alt="a15" /></button>
+            <button class="kap__card" data-full="/img/kapak-4.webp" data-name="Karadut"><img src="/img/kapak-4.webp" alt="Karadut kapağı" data-i18n-alt="a16" /></button>
+            <button class="kap__card" data-full="/img/kapak-5.webp" data-name="Nar"><img src="/img/kapak-5.webp" alt="Nar kapağı" data-i18n-alt="a17" /></button>
+            <button class="kap__card" data-full="/img/kapak-6.webp" data-name="Fıstık"><img src="/img/kapak-6.webp" alt="Fıstık kapağı" data-i18n-alt="a18" /></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- HIKAYE -->
+      <section class="hikaye" id="hikaye">
+        <div class="hikaye__art">
+          <div class="hikaye__circle"></div>
+          <img src="/img/badger.webp" alt="Çizgili gömlekli porsuk, lokum ve kahve ile" data-i18n-alt="a19" />
+        </div>
+        <div class="hikaye__text">
+          <p class="eyebrow" data-i18n="t18">09 — Hikâye</p>
+          <h2 class="js-split-lines" data-i18n="t63">Sofranıza geleni <em>önemsiyoruz.</em></h2>
+          <p class="big" data-i18n="t64">Tabağınıza renk kattık. Sırına boya katmadık. Çünkü biz sizi, siz de sağlığınızı önemsiyoruz.</p>
+        </div>
+      </section>
+
+      <!-- ILETISIM -->
+      <section class="iletisim" id="iletisim">
+        <p class="eyebrow" data-i18n="t19">10 — İletişim</p>
+        <a href="mailto:info@porce-lity.com" class="iletisim__big" data-cursor="Yazın" data-i18n-cursor="a22">
+          <span class="js-split-chars" data-i18n="t65">Bir sofra</span>
+          <span class="js-split-chars" data-i18n="t66"><em>kuralım.</em></span>
+        </a>
+        <div class="iletisim__row">
+          <div class="iletisim__cols">
+            <div><span data-i18n="t67">E-posta</span><a href="mailto:info@porce-lity.com">info@porce-lity.com</a></div>
+            <div><span>Studio</span><a href="#atolye" data-i18n="t68">Atölyeyi ziyaret et ↗</a></div>
+            <div><span data-i18n="t69">Seri</span><p data-i18n="t70">Turkish Delight / Serisi</p></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span class="logo-m logo-m--full footer__logo" role="img" aria-label="Porce-lity Quality Porcelain Kütahya"></span>
+      <div class="footer__row"><span>© 2026 Porce-lity · Kütahya</span><span data-i18n="t71">Renkli bünye porselen</span><a href="#top" data-i18n="t72">Yukarı ↑</a></div>
+    </footer>
+
+    <div class="lightbox" aria-hidden="true">
+      <button class="lightbox__close" aria-label="Kapat" data-i18n-aria-label="a4" data-i18n="t73">Kapat ✕</button>
+      <figure><img alt="" /><figcaption></figcaption></figure>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
