@@ -1,4 +1,4 @@
-"""Tags Turkish strings in index.html with data-i18n keys and writes the English dictionary to src/i18n-en.ts.
+"""Tags Turkish strings in index.html and studio.html with data-i18n keys and writes the English dictionary to src/i18n-en.ts.
 Re-runnable: existing data-i18n attributes are stripped first."""
 import re, json
 
@@ -6,7 +6,7 @@ TEXT = [
   # nav / menu
   ("Sağlık", "Health"),
   ("Kesit", "Cross-section"), ("Koleksiyon", "Collection"), ("Galeri", "Gallery"),
-  ("Atölye", "Studio"), ("Kapaklar", "Covers"), ("İletişim", "Contact"),
+  ("Kapaklar", "Covers"), ("İletişim", "Contact"),
   # hero
   ('<span lang="en">TURKISH DELIGHT</span> Serisi', '<span lang="en">TURKISH DELIGHT</span> Series'), ("Renkli Bünye Koleksiyonu", "Colour-Body Collection"),
   ("Rengini sırından değil, <em>kendi bünyesinden</em> alan porselen.", "Porcelain that takes its colour <em>from its own body</em>, not its glaze."),
@@ -15,7 +15,7 @@ TEXT = [
   ("Kaydır", "Scroll"),
   # eyebrows
   ("02 — Kesit", "02 — Cross-section"), ("04 — Koleksiyon", "04 — Collection"),
-  ("05 — Galeri", "05 — Gallery"), ("06 — Atölye", "06 — Studio"), ("07 — Malzeme", "07 — Material"),
+  ("05 — Galeri", "05 — Gallery"), ("07 — Malzeme", "07 — Material"),
   ("08 — Kapaklar", "08 — Covers"), ("09 — Hikâye", "09 — Story"), ("10 — İletişim", "10 — Contact"),
   # saglik
   ("Gıdayla temas eden yüzeyde boya yok", "No paint on the surface that touches food"),
@@ -60,12 +60,29 @@ TEXT = [
   ("Olgun nar", "Ripe pomegranate"), ("Antep fıstığı", "Antep pistachio"), ("Şeffaf sır", "Clear glaze"),
   # galeri
   ("Sofraya <em>yakından</em> bakın.", "Take a <em>closer</em> look."), ("Sürükleyin · Tıklayıp büyütün", "Drag · Click to enlarge"),
-  # atolye
-  ("Elinize alın, <em>çevirin.</em>", "Pick it up. <em>Turn it.</em>"),
-  ("Tabağı sürükleyerek döndürün, rengini ve formunu değiştirin. Her açıdan aynı renk — çünkü renk yüzeyde değil, bünyede.",
-   "Drag to rotate the plate, change its colour and form. The same colour from every angle, because the colour is in the body, not on the surface."),
-  ('Renk — <b class="js-color-name">Gül</b>', 'Colour — <b class="js-color-name">Gül</b>'),
-  ("Düz tabak", "Dinner plate"), ("Derin tabak", "Deep plate"), ("Kase", "Bowl"), ("Sürükle · Döndür", "Drag · Rotate"),
+  # studio
+  ("Formu ve rengi seçin, tabağı çevirip her yönden inceleyin. Beğendiklerinizi sofranıza ya da numune kutunuza ekleyin.",
+   "Choose a form and a colour, turn the plate and inspect it from every side. Add what you like to your table or your sample box."),
+  ("Tabak", "Plate"), ("Sofram", "My table"), ("Numune", "Samples"),
+  ("Temsili görünüm · Renk ve form örneğidir.", "Illustrative view · Shows colour and form."),
+  ("Soframa ekle", "Add to my table"), ("Numune kutuma ekle", "Add to sample box"), ("Renkler", "Colours"),
+  ("Renk eşleşmeleri", "Colour pairings"), ("Bir uyum seçin, renklerden birini tabağınızda deneyin.", "Pick a pairing and try one of its colours on your plate."),
+  ("Sofranız henüz boş. Tabak sekmesinden tabak ekleyin.", "Your table is empty. Add plates from the Plate tab."),
+  ("Bu sofra için teklif iste", "Request a quote for this table"), ("Sofrayı temizle", "Clear the table"),
+  ("Altı renge kadar seçin, numune talebinizi bize iletin.", "Choose up to six colours and send us your sample request."),
+  ("Numune iste", "Request samples"), ("Kutuyu boşalt", "Empty the box"),
+  # menu panel
+  ("Menü", "Menu"), ("Hikâye", "Story"),
+  ("Boyasız yüzey", "Paint-free surface"), ("Renk nereden gelir?", "Where colour comes from"), ("Tabağın içi", "Inside the plate"),
+  ("Ebru gibi", "Like ebru marbling"), ("Beş renk", "Five colours"), ("Yakından bakın", "Take a closer look"),
+  ("Tabağınızı inceleyin", "Inspect your plate"), ("Seri kapakları", "Series covers"), ("Porsuğun sofrası", "The badger’s table"),
+  ("Bize yazın", "Write to us"), ("← Ana sayfa", "← Home"), ("Ana sayfa ↗", "Home ↗"), ("Tabakları inceleyin", "Inspect the plates"), ("Sürükleyin, çevirin", "Drag to turn"),
+  # plate sheet
+  ("Tabağı incele", "Inspect the plate"),
+  ('<span lang="en">TURKISH DELIGHT</span> · Porselen', '<span lang="en">TURKISH DELIGHT</span> · Porcelain'),
+  ("Renkli porselen", "Colour-body porcelain"), ("Dijital baskı", "Digital print"), ("Yok", "None"),
+  ("Formlar", "Forms"), ("Düz tabak · Derin tabak · Kase", "Dinner plate · Deep plate · Bowl"), ("Üretim", "Made in"),
+  ('<span lang="en">Studio</span>’da dene', 'Try it in the <span lang="en">Studio</span>'), ("Diğer renkler", "Other colours"),
   # malzeme
   ("Hamur", "Clay body"),
   ("Renk, şekil almadan önce <em>hamurun içindedir.</em>", "Colour is in the clay <em>before it takes shape.</em>"),
@@ -85,7 +102,7 @@ TEXT = [
 
 ATTRS = [
   ("aria-label", "Porcelity ana sayfa", "Porcelity home"), ("aria-label", "Ana menü", "Main menu"),
-  ("aria-label", "Menüyü aç", "Open menu"), ("aria-label", "Renk seçimi", "Colour"), ("aria-label", "Kapat", "Close"),
+  ("aria-label", "Menüyü aç", "Open menu"), ("aria-label", "Menü", "Menu"), ("aria-label", "Renk seçimi", "Colour"), ("aria-label", "Kapat", "Close"),
   ("aria-label", "Porselen hamuru ve pigment: imleçle karıştırılır", "Porcelain clay and pigment: stir it with your cursor"),
   ("aria-label", "Tabak kesiti: klasik renkli sır ile Porcelity renkli bünye karşılaştırması", "Plate cross-section: conventional coloured glaze compared with Porcelity colour body"),
   ("alt", "Porcelity logolu gül rengi porselen tabak kesiti", "Rose porcelain plate section with the Porcelity wordmark"),
@@ -98,17 +115,19 @@ ATTRS = [
   ("data-cursor", "Keşfet", "Explore"), ("data-cursor", "Sürükle", "Drag"), ("data-cursor", "Yazın", "Write"),
 ]
 
-p = 'index.html'
-s = open(p, encoding='utf-8').read()
-s = re.sub(r' data-i18n(?:-[a-z-]+)?="[^"]*"', '', s)
+PAGES = ['index.html', 'studio.html']
+docs = {p: re.sub(r' data-i18n(?:-[a-z-]+)?="[^"]*"', '', open(p, encoding='utf-8').read()) for p in PAGES}
 
 en = {}
 for i, (tr, eng) in enumerate(TEXT):
     key = f"t{i}"
     body = r'\s+'.join(re.escape(w) for w in tr.split(' '))
     pat = re.compile(r'(<(\w+)\b[^<>]*?)>(\s*' + body + r'\s*)</\2>')
-    s, n = pat.subn(lambda m: f'{m.group(1)} data-i18n="{key}">{m.group(3)}</{m.group(2)}>', s)
-    if n == 0:
+    total = 0
+    for p in PAGES:
+        docs[p], n = pat.subn(lambda m: f'{m.group(1)} data-i18n="{key}">{m.group(3)}</{m.group(2)}>', docs[p])
+        total += n
+    if total == 0:
         raise SystemExit(f"no match: {tr!r}")
     en[key] = eng
 
@@ -116,12 +135,14 @@ for i, (attr, tr, eng) in enumerate(ATTRS):
     key = f"a{i}"
     name = attr.replace('data-', '')
     needle = f'{attr}="{tr}"'
-    if needle not in s:
+    if not any(needle in d for d in docs.values()):
         raise SystemExit(f"no attr match: {needle}")
-    s = s.replace(needle, f'{needle} data-i18n-{name}="{key}"')
+    for p in PAGES:
+        docs[p] = docs[p].replace(needle, f'{needle} data-i18n-{name}="{key}"')
     en[key] = eng
 
-open(p, 'w', encoding='utf-8').write(s)
+for p in PAGES:
+    open(p, 'w', encoding='utf-8').write(docs[p])
 with open('src/i18n-en.ts', 'w', encoding='utf-8') as f:
     f.write('// Generated by scripts/i18n-tag.py — edit translations there, then re-run it.\n')
     f.write('export const EN: Record<string, string> = ' + json.dumps(en, ensure_ascii=False, indent=2) + ';\n')

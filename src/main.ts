@@ -6,7 +6,7 @@ import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
 import { initGallery } from './gallery';
 import { initMix } from './mix';
-import { applyLang, pct, resolveSwitchScroll, t, takeSwitchScroll } from './i18n';
+import { applyLang, lang, pct, resolveSwitchScroll, t, takeSwitchScroll } from './i18n';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -41,13 +41,94 @@ const scrollTo = (target: string) => {
 
 /* ---------- Nav / menu ---------- */
 const burger = $<HTMLButtonElement>('.nav__burger');
+const mpanel = $('.mpanel');
 const setMenu = (open: boolean) => {
+  if (open === document.body.classList.contains('menu-open')) return;
   document.body.classList.toggle('menu-open', open);
   burger.setAttribute('aria-expanded', String(open));
-  $('.menu').setAttribute('aria-hidden', String(!open));
+  mpanel.setAttribute('aria-hidden', String(!open));
   if (lenis) open ? lenis.stop() : lenis.start();
+  if (open && !reduce) {
+    gsap.fromTo('.mpanel__links a', { x: 40, opacity: 0 }, { x: 0, opacity: 1, stagger: 0.035, duration: 0.9, ease: 'expo.out', delay: 0.2 });
+    gsap.fromTo('.mpanel__plates, .mpanel__foot', { y: 30, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08, duration: 1, ease: 'expo.out', delay: 0.35 });
+  }
 };
 burger.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+$('.mpanel__backdrop').addEventListener('click', () => setMenu(false));
+window.addEventListener('keydown', (e) => e.key === 'Escape' && !psheet.classList.contains('is-open') && setMenu(false));
+
+// the top bar turns into a solid cream panel once the page leaves the hero
+const nav = $('.nav');
+const pin = () => nav.classList.toggle('is-pinned', window.scrollY > 40);
+pin();
+window.addEventListener('scroll', pin, { passive: true });
+
+/* ---------- Plate sheet: side panel with one colour's details ---------- */
+const psheet = $('.psheet');
+const psImg = $<HTMLImageElement>('.js-ps-img', psheet);
+const psOthers = $('.js-ps-others', psheet);
+let psOpener: HTMLElement | null = null;
+// the collection panels are the source of truth (already in the page language)
+const plates = $$('.kol__panel').map((p) => ({
+  id: p.dataset.plate!,
+  name: $('h3', p).textContent!,
+  num: $('.kol__num', p).textContent!,
+  line: $('.kol__line', p).textContent!,
+  ton: $('dd', p).textContent!,
+  img: $<HTMLImageElement>('.kol__plate', p).getAttribute('src')!,
+  alt: $<HTMLImageElement>('.kol__plate', p).alt,
+  bg: p.dataset.bg!,
+  accent: p.dataset.accent!,
+}));
+psOthers.innerHTML = plates.map((p) => `<button data-plate="${p.id}" style="--c:${p.accent}"><img src="${p.img}" alt="" /><span>${p.name}</span></button>`).join('');
+
+const fillSheet = (id: string) => {
+  const p = plates.find((x) => x.id === id);
+  if (!p) return;
+  psheet.style.setProperty('--ps-bg', p.bg);
+  psImg.src = p.img;
+  psImg.alt = p.alt;
+  $('.js-ps-num', psheet).textContent = p.num;
+  $('.js-ps-name', psheet).textContent = p.name;
+  $('.js-ps-line', psheet).textContent = p.line;
+  $('.js-ps-ton', psheet).textContent = p.ton;
+  $<HTMLAnchorElement>('.js-ps-mail', psheet).href =
+    `mailto:info@porce-lity.com?subject=${encodeURIComponent(t('sampleSubject'))}&body=${encodeURIComponent(`${t('sampleIntro')}\n\n• ${p.name}`)}`;
+  $<HTMLAnchorElement>('.js-ps-studio', psheet).href = `/studio.html?renk=${id}${lang === 'en' ? '&lang=en' : ''}`;
+  $$('button', psOthers).forEach((b) => b.hidden = b.dataset.plate === id);
+  $('.psheet__sheet', psheet).scrollTop = 0;
+  if (!reduce) {
+    gsap.fromTo(psImg, { rotate: -50, scale: 0.8, opacity: 0 }, { rotate: 0, scale: 1, opacity: 1, duration: 1.3, ease: 'expo.out' });
+    gsap.fromTo($$('.psheet__sheet > :not(.psheet__bar, .psheet__media)', psheet), { y: 24, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.05, duration: 0.9, ease: 'expo.out', delay: 0.1 });
+  }
+};
+const openSheet = (id: string, opener: HTMLElement) => {
+  setMenu(false);
+  fillSheet(id);
+  psOpener = opener;
+  psheet.classList.add('is-open');
+  psheet.setAttribute('aria-hidden', 'false');
+  lenis?.stop();
+  $<HTMLButtonElement>('.js-ps-close', psheet).focus({ preventScroll: true });
+};
+const closeSheet = () => {
+  if (!psheet.classList.contains('is-open')) return;
+  psheet.classList.remove('is-open');
+  psheet.setAttribute('aria-hidden', 'true');
+  lenis?.start();
+  psOpener?.focus({ preventScroll: true });
+};
+$('.js-ps-close', psheet).addEventListener('click', closeSheet);
+$('.psheet__backdrop', psheet).addEventListener('click', closeSheet);
+window.addEventListener('keydown', (e) => e.key === 'Escape' && closeSheet());
+psOthers.addEventListener('click', (e) => {
+  const b = (e.target as HTMLElement).closest<HTMLElement>('[data-plate]');
+  if (b) fillSheet(b.dataset.plate!);
+});
+$$<HTMLButtonElement>('.mpanel__plates button').forEach((b) => b.addEventListener('click', () => openSheet(b.dataset.plate!, burger)));
+$$('.kol__panel').forEach((p) =>
+  $$('.js-inspect, .kol__plate', p).forEach((el) => el.addEventListener('click', () => openSheet(p.dataset.plate!, $('.js-inspect', p)))),
+);
 
 $$<HTMLAnchorElement>('a[href^="#"]').forEach((a) =>
   a.addEventListener('click', (e) => {
@@ -303,8 +384,6 @@ mm.add({ desktop: '(min-width: 861px)', mobile: '(max-width: 860px)', reduce: '(
   });
   gsap.fromTo('.saglik__mark', { yPercent: 20, rotation: -8 }, { yPercent: -20, rotation: 6, ease: 'none', scrollTrigger: { trigger: '.saglik', start: 'top bottom', end: 'bottom top', scrub: true } });
 
-  // atolye text
-  gsap.from('.atolye__text > *', { y: 50, opacity: 0, stagger: 0.1, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.atolye', start: 'top 65%' } });
 
   // malzeme
   $$('.mz__img').forEach((img) =>
@@ -423,38 +502,3 @@ if (finePointer && !reduce) {
   });
 }
 
-/* ---------- 3D atelier (lazy) ---------- */
-const canvas = $<HTMLCanvasElement>('.js-plate3d');
-let plateApi: Awaited<ReturnType<typeof import('./plate3d').initPlate>> | null = null;
-const io = new IntersectionObserver(async ([entry]) => {
-  if (!entry.isIntersecting) return;
-  io.disconnect();
-  const { initPlate } = await import('./plate3d');
-  plateApi = initPlate(canvas, $<HTMLButtonElement>('.atolye .swatches .is-active').dataset.color!);
-}, { rootMargin: '400px' });
-io.observe(canvas);
-
-$$<HTMLButtonElement>('.atolye .swatches button').forEach((b) =>
-  b.addEventListener('click', () => {
-    $$<HTMLButtonElement>('.atolye .swatches button').forEach((x) => {
-      x.classList.toggle('is-active', x === b);
-      x.setAttribute('aria-checked', String(x === b));
-    });
-    const name = $('.js-color-name');
-    gsap.fromTo(name, { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6, ease: 'expo.out' });
-    name.textContent = b.dataset.name!;
-    plateApi?.setColor(b.dataset.color!);
-  }),
-);
-const flipLabel = $('.js-flip-label');
-flipLabel.textContent = t('seeBase');
-$('.js-flip').addEventListener('click', () => {
-  if (!plateApi) return;
-  flipLabel.textContent = plateApi.toggleBase() ? t('seeTop') : t('seeBase');
-});
-$$<HTMLButtonElement>('.forms button').forEach((b) =>
-  b.addEventListener('click', () => {
-    $$('.forms button').forEach((x) => x.classList.toggle('is-active', x === b));
-    plateApi?.setForm(b.dataset.form as 'flat' | 'deep' | 'bowl');
-  }),
-);

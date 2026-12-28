@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Porcelity Studio</title>
+    <meta name="description" content="Rengini sırından değil, kendi bünyesinden alan porselen. Porcelity TURKISH DELIGHT renkli bünye koleksiyonu." />
+    <meta name="theme-color" content="#2b0710" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  </head>
+  <body class="page-studio">
+    <div class="grain" aria-hidden="true"></div>
+    <header class="nav is-pinned">
+      <a href="/" class="nav__logo" aria-label="Porcelity ana sayfa" data-i18n-aria-label="a0"><span class="logo-m logo-m--emblem"></span></a>
+      <nav class="nav__links nav__links--studio" aria-label="Ana menü" data-i18n-aria-label="a1">
+        <a href="/" data-i18n="t90">← Ana sayfa</a>
+        <a href="/#koleksiyon" data-i18n="t2">Koleksiyon</a>
+        <a href="/#iletisim" data-i18n="t5">İletişim</a>
+      </nav>
+      <div class="nav__right">
+        <button class="nav__lang js-lang" aria-label="Switch to English">EN</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="studio" id="atolye">
+        <div class="studio__bar">
+          <div class="studio__brand">
+            <h1 lang="en">Porcelity <em>Studio</em></h1>
+            <p class="studio__sub" data-i18n="t62">Formu ve rengi seçin, tabağı çevirip her yönden inceleyin. Beğendiklerinizi sofranıza ya da numune kutunuza ekleyin.</p>
+          </div>
+          <div class="studio__tabs" role="tablist">
+            <span class="studio__tabs-ink" aria-hidden="true"></span>
+            <button role="tab" aria-selected="true" class="is-active" data-tab="tabak"><span data-i18n="t63">Tabak</span></button>
+            <button role="tab" aria-selected="false" data-tab="sofram"><span data-i18n="t64">Sofram</span> <b class="js-sofra-count">0</b></button>
+            <button role="tab" aria-selected="false" data-tab="numune"><span data-i18n="t65">Numune</span> <b class="js-numune-count">0</b></button>
+          </div>
+        </div>
+
+        <div class="studio__view is-active" data-view="tabak" role="tabpanel">
+          <div class="studio__scene">
+            <span class="studio__watermark js-watermark" aria-hidden="true"></span>
+            <div class="studio__canvas" data-cursor="Sürükle" data-i18n-cursor="a22">
+              <canvas class="js-plate3d"></canvas>
+            </div>
+            <p class="studio__hint js-hint" aria-hidden="true"><i></i><span data-i18n="t93">Sürükleyin, çevirin</span></p>
+
+            <aside class="panel panel--vitrin">
+              <h3>Form</h3>
+              <div class="vitrin js-vitrin"></div>
+            </aside>
+
+            <aside class="panel panel--renk">
+              <h3 data-i18n="t69">Renkler</h3>
+              <ul class="renkler js-renkler" role="radiogroup" aria-label="Renk seçimi" data-i18n-aria-label="a4"></ul>
+            </aside>
+
+            <div class="studio__dock">
+              <div class="dock__info">
+                <h2 class="studio__name js-plate-name">Düz tabak · Gül</h2>
+                <p class="studio__note" data-i18n="t66">Temsili görünüm · Renk ve form örneğidir.</p>
+              </div>
+              <button class="dock__flip js-flip"><i aria-hidden="true">↕</i><span class="js-flip-label">Altını gör</span></button>
+              <button class="dock__ghost js-add-numune"><span data-i18n="t68">Numune kutuma ekle</span> <b><b class="js-numune-n">0</b>/6</b></button>
+              <button class="dock__cta js-add-sofra"><span data-i18n="t67">Soframa ekle</span><i>＋</i></button>
+            </div>
+            <p class="studio__toast js-toast" aria-live="polite"></p>
+          </div>
+
+          <div class="eslesme">
+            <div class="eslesme__head">
+              <h3 data-i18n="t70">Renk eşleşmeleri</h3>
+              <p data-i18n="t71">Bir uyum seçin, renklerden birini tabağınızda deneyin.</p>
+            </div>
+            <div class="eslesme__grid js-eslesme"></div>
+          </div>
+        </div>
+
+        <div class="studio__view" data-view="sofram" role="tabpanel">
+          <div class="sofra">
+            <div class="sofra__table js-sofra-list"></div>
+            <p class="studio__empty js-sofra-empty" data-i18n="t72">Sofranız henüz boş. Tabak sekmesinden tabak ekleyin.</p>
+            <div class="studio__actions">
+              <a class="dock__cta js-sofra-mail" href="mailto:info@porce-lity.com"><span data-i18n="t73">Bu sofra için teklif iste</span><i>→</i></a>
+              <button class="dock__ghost js-sofra-clear" data-i18n="t74">Sofrayı temizle</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="studio__view" data-view="numune" role="tabpanel">
+          <div class="numune">
+            <div class="numune__box js-numune-list"></div>
+            <p class="studio__empty" data-i18n="t75">Altı renge kadar seçin, numune talebinizi bize iletin.</p>
+            <div class="studio__actions">
+              <a class="dock__cta js-numune-mail" href="mailto:info@porce-lity.com"><span data-i18n="t76">Numune iste</span><i>→</i></a>
+              <button class="dock__ghost js-numune-clear" data-i18n="t77">Kutuyu boşalt</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer footer--studio">
+      <div class="footer__row"><span>© 2026 <span lang="en">Porcelity</span> · Kütahya</span><span data-i18n="t116">Renkli bünye porselen</span><a href="/" data-i18n="t91">Ana sayfa ↗</a></div>
+    </footer>
+
+    <script type="module" src="/src/studio-page.ts"></script>
+  </body>
+</html>
