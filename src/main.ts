@@ -124,7 +124,6 @@ function intro() {
       $('.loader__fill').style.clipPath = `inset(${100 - counter.v}% 0 0 0)`;
     },
   })
-    .from('.loader__word', { opacity: 0, y: 14, duration: 1.2, ease: 'power3.out' }, 0.2)
     .to('.loader__mark', { scale: 1.12, yPercent: -6, duration: 0.6, ease: 'back.out(3)' })
     .to('.loader__inner', { yPercent: -30, opacity: 0, duration: 0.8, ease: 'power3.in' })
     .to('.loader', { clipPath: 'inset(0 0 100% 0)', duration: 1.2, ease: 'expo.inOut' }, '-=0.2')

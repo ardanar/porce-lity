@@ -24,6 +24,44 @@ const PROFILES: Record<PlateForm, [number, number][]> = {
   ],
 };
 
+// inner radius of each foot ring: the back stamp sits inside it
+const FOOT_INNER: Record<PlateForm, number> = { flat: 0.48, deep: 0.34, bowl: 0.24 };
+
+/** Debossed back stamp (no ink): the emblem drives a bump map and a slightly darker tone. */
+function stampTextures(onReady: (map: THREE.Texture, bump: THREE.Texture) => void) {
+  const img = new Image();
+  img.onload = () => {
+    const size = 512;
+    const draw = (ink: string) => {
+      const c = document.createElement('canvas');
+      c.width = c.height = size;
+      const g = c.getContext('2d')!;
+      g.fillStyle = '#fff';
+      g.fillRect(0, 0, size, size);
+      // tint the emblem (black on transparent) with the ink colour, centred in the disc
+      const w = size * 0.8, h = (w * img.height) / img.width;
+      const t = document.createElement('canvas');
+      t.width = w; t.height = h;
+      const tg = t.getContext('2d')!;
+      tg.drawImage(img, 0, 0, w, h);
+      tg.globalCompositeOperation = 'source-in';
+      tg.fillStyle = ink;
+      tg.fillRect(0, 0, w, h);
+      g.drawImage(t, (size - w) / 2, (size - h) / 2);
+      const tex = new THREE.CanvasTexture(c);
+      tex.anisotropy = 4;
+      // reads upright when the plate is turned over with the "see the base" button
+      tex.center.set(0.5, 0.5);
+      tex.rotation = Math.PI;
+      return tex;
+    };
+    const map = draw('#c9c4be');
+    map.colorSpace = THREE.SRGBColorSpace;
+    onReady(map, draw('#000'));
+  };
+  img.src = '/img/emblem.png';
+}
+
 function buildGeometry(form: PlateForm) {
   const pts = PROFILES[form].map(([x, y]) => new THREE.Vector3(x, y, 0));
   const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal', 0.5);
@@ -113,6 +151,27 @@ export function initPlate(canvas: HTMLCanvasElement, initialColor: string) {
   mesh.castShadow = true;
   spin.add(mesh);
 
+  // back stamp: a disc just under the recessed base, sharing the plate colour
+  const stampMat = new THREE.MeshPhysicalMaterial({ roughness: 0.6, clearcoat: 0.6, clearcoatRoughness: 0.2, bumpScale: 1.2, transparent: false });
+  stampMat.color = material.color;
+  const stamp = new THREE.Mesh(new THREE.CircleGeometry(1, 72), stampMat);
+  stamp.rotation.x = Math.PI / 2;
+  stamp.visible = false;
+  spin.add(stamp);
+  const placeStamp = () => {
+    mesh.geometry.computeBoundingBox();
+    const r = FOOT_INNER[form] * 0.9;
+    stamp.scale.set(r, r, 1);
+    stamp.position.y = mesh.geometry.boundingBox!.min.y + 0.05 - 0.002;
+  };
+  placeStamp();
+  stampTextures((map, bump) => {
+    stampMat.map = map;
+    stampMat.bumpMap = bump;
+    stampMat.needsUpdate = true;
+    stamp.visible = true;
+  });
+
   // drag to rotate with inertia
   let dragging = false;
   let lastX = 0;
@@ -192,6 +251,7 @@ export function initPlate(canvas: HTMLCanvasElement, initialColor: string) {
         .add(() => {
           mesh.geometry.dispose();
           mesh.geometry = buildGeometry(next);
+          placeStamp();
         })
         .to(spin.scale, { x: 1, y: 1, z: 1, duration: 1.1, ease: 'elastic.out(1, 0.6)' });
       velY += 0.2;

@@ -84,7 +84,7 @@ TEXT = [
 ]
 
 ATTRS = [
-  ("aria-label", "Porce-lity ana sayfa", "Porce-lity home"), ("aria-label", "Ana menü", "Main menu"),
+  ("aria-label", "Porcelity ana sayfa", "Porcelity home"), ("aria-label", "Ana menü", "Main menu"),
   ("aria-label", "Menüyü aç", "Open menu"), ("aria-label", "Renk seçimi", "Colour"), ("aria-label", "Kapat", "Close"),
   ("aria-label", "Porselen hamuru ve pigment: imleçle karıştırılır", "Porcelain clay and pigment: stir it with your cursor"),
   ("aria-label", "Tabak kesiti: klasik renkli sır ile Porcelity renkli bünye karşılaştırması", "Plate cross-section: conventional coloured glaze compared with Porcelity colour body"),

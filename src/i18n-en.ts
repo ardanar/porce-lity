@@ -86,7 +86,7 @@ export const EN: Record<string, string> = {
   "t83": "Colour-body porcelain",
   "t84": "Top ↑",
   "t85": "Close ✕",
-  "a0": "Porce-lity home",
+  "a0": "Porcelity home",
   "a1": "Main menu",
   "a2": "Open menu",
   "a3": "Colour",
