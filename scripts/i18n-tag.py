@@ -4,6 +4,7 @@ import re, json
 
 TEXT = [
   # nav / menu
+  ("Sağlık", "Health"),
   ("Kesit", "Cross-section"), ("Koleksiyon", "Collection"), ("Galeri", "Gallery"),
   ("Atölye", "Studio"), ("Kapaklar", "Covers"), ("İletişim", "Contact"),
   # hero
@@ -16,10 +17,20 @@ TEXT = [
   ("02 — Kesit", "02 — Cross-section"), ("04 — Koleksiyon", "04 — Collection"),
   ("05 — Galeri", "05 — Gallery"), ("06 — Atölye", "06 — Studio"), ("07 — Malzeme", "07 — Material"),
   ("08 — Kapaklar", "08 — Covers"), ("09 — Hikâye", "09 — Story"), ("10 — İletişim", "10 — Contact"),
+  # saglik
+  ("Gıdayla temas eden yüzeyde boya yok", "No paint on the surface that touches food"),
+  ("Sağlık önce gelir", "Health comes first"),
+  ("Sofranıza renk geliyor, <em>boya gelmiyor.</em>", "Colour reaches your table. <em>Paint doesn’t.</em>"),
+  ("Renkli tabaklarda renk çoğu zaman yüzeye basılan dijital baskıdan ya da renkli sırdan gelir ve doğrudan yemeğinize temas eder. Porcelity'de renk bünyenin içinde; gıdayla temas eden yüzeyde yalnızca şeffaf sır var.",
+   "On coloured plates, the colour usually comes from a digital print or a coloured glaze on the surface, and it touches your food directly. At Porcelity the colour is inside the body; the surface that touches food has nothing but a clear glaze."),
+  ("dijital baskı", "digital prints"), ("Gıdayla temas eden yüzeyde baskı katmanı yok.", "No printed layer on the surface that touches food."),
+  ("renklendirici sır boyası", "colouring glaze paint"), ("Sırına boya katmadık; sır şeffaf.", "We added no paint to the glaze; the glaze is clear."),
+  ("%100", "100%"), ("bünyede renk", "colour in the body"),
+  ("Renk porselenin kendi hamurunda, baştan sona.", "The colour is in the porcelain clay itself, all the way through."),
   # manifesto
   ("Tabağınız rengini <em>nereden alıyor?</em>", "Where does your plate get <em>its colour?</em>"),
-  ("Sofralarımızı süsleyen canlı renkler ve desenler, dijital baskı teknolojisinde kimi zaman ağır metal bileşikleriyle elde edilir. Porcelity'de renk, doğrudan porselenin kendi bünyesine kazandırılır.",
-   "The vivid colours and patterns on our tables are, in digital printing, sometimes achieved with heavy-metal compounds. At Porcelity, colour is given directly to the body of the porcelain itself."),
+  ("Sofralarımızı süsleyen canlı renkler ve desenler çoğu zaman yüzeye uygulanan dijital baskı ya da boyalı sırla elde edilir. Porcelity'de renk, doğrudan porselenin kendi bünyesine kazandırılır.",
+   "The vivid colours and patterns on our tables are usually achieved with digital prints or painted glazes applied to the surface. At Porcelity, colour is given directly to the body of the porcelain itself."),
   # kesit
   ("Gözünüz rengi görür. <em>Peki, içeriğini?</em>", "Your eye sees the colour. <em>But what’s inside?</em>"),
   ("Klasik yöntem", "Conventional method"),
@@ -58,8 +69,8 @@ TEXT = [
   # malzeme
   ("Hamur", "Clay body"),
   ("Renk, şekil almadan önce <em>hamurun içindedir.</em>", "Colour is in the clay <em>before it takes shape.</em>"),
-  ("Bu yaklaşım sayesinde gıdayla temas eden yüzeyde ağır metaller içeren dijital baskı ve renklendirici sır boyası kullanımına ihtiyaç duymuyoruz.",
-   "This is why we need no digital prints or colouring glaze paints containing heavy metals on the surface that touches food."),
+  ("Bu yaklaşım sayesinde gıdayla temas eden yüzeyde dijital baskı ve renklendirici sır boyası kullanımına ihtiyaç duymuyoruz.",
+   "This is why we need no digital prints or colouring glaze paints on the surface that touches food."),
   # kapaklar / hikaye
   ("Turkish Delight <em>/ Serisi</em>", "Turkish Delight <em>/ Series</em>"),
   ("Sofranıza geleni <em>önemsiyoruz.</em>", "We care about <em>what reaches your table.</em>"),

@@ -13,7 +13,7 @@ const ITEMS: Tile[] = [
   { src: '/img/plate-nar.webp', name: 'Nar', bg: '#8e3346', kind: 'plate' },
   { src: '/img/nar-texture.webp', name: t('doku') },
   { src: '/img/plate-fistik.webp', name: 'Fıstık', bg: '#3f4a33', kind: 'plate' },
-  { src: '/img/logo-mark.png', name: 'Porce-lity', bg: '#e7a8b3', kind: 'mark' },
+  { src: '/img/logo-badger.svg', name: 'Porce-lity', bg: '#e7a8b3', kind: 'mark' },
   { src: '/img/kapak-3.webp', name: 'Mavi Rüya' },
   { src: '/img/kapak-6.webp', name: 'Fıstık' },
 ];

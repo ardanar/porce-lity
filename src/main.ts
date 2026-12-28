@@ -121,7 +121,7 @@ function intro() {
     },
   })
     .from('.loader__word', { opacity: 0, y: 14, duration: 1.2, ease: 'power3.out' }, 0.2)
-    .to('.loader__mark', { rotate: 360, scale: 1.15, duration: 0.9, ease: 'power3.inOut' })
+    .to('.loader__mark', { scale: 1.12, yPercent: -6, duration: 0.6, ease: 'back.out(3)' })
     .to('.loader__inner', { yPercent: -30, opacity: 0, duration: 0.8, ease: 'power3.in' })
     .to('.loader', { clipPath: 'inset(0 0 100% 0)', duration: 1.2, ease: 'expo.inOut' }, '-=0.2')
     .add(() => {
@@ -133,7 +133,7 @@ function intro() {
     .to('.hero__frame img', { scale: 1.05, duration: 2.4 }, '<')
     .from(heroTitle.lines, { yPercent: 110, duration: 1.4, stagger: 0.09 }, '<0.2')
     .from('.hero__eyebrow span', { y: 20, opacity: 0, stagger: 0.1, duration: 1 }, '<0.2')
-    .from('.hero__meta > *', { y: 30, opacity: 0, stagger: 0.12, duration: 1.2 }, '<0.3')
+    .from('.hero__pill, .hero__meta > *', { y: 30, opacity: 0, stagger: 0.12, duration: 1.2 }, '<0.3')
     .from('.nav > *', { y: -30, opacity: 0, stagger: 0.06, duration: 1 }, '<')
     .from('.hero__scroll', { opacity: 0, duration: 1 }, '<0.4')
     .from('.hero__float', { scale: 0, rotation: -120, opacity: 0, stagger: 0.15, duration: 1.8, ease: 'expo.out' }, '<-0.6')
@@ -150,7 +150,7 @@ mm.add({ desktop: '(min-width: 861px)', mobile: '(max-width: 860px)', reduce: '(
 
   // hero parallax
   gsap.set('.hero__mark', { yPercent: -50 });
-  gsap.to('.hero__mark', { rotation: 360, duration: 90, ease: 'none', repeat: -1 });
+  gsap.to('.hero__mark', { rotation: 6, y: -24, duration: 6, ease: 'sine.inOut', repeat: -1, yoyo: true });
   const floatSpeeds = [-60, -140, -220];
   $$('.hero__float').forEach((f, i) =>
     gsap.to(f, { yPercent: floatSpeeds[i], ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } }),
@@ -292,6 +292,18 @@ mm.add({ desktop: '(min-width: 861px)', mobile: '(max-width: 860px)', reduce: '(
   gsap.from('.mix__text > *:not(h2):not(.mix__done)', { y: 40, opacity: 0, stagger: 0.08, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.mix', start: 'top 65%' } });
   gsap.from('.mix__stage', { scale: 0.85, rotation: -12, opacity: 0, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.mix', start: 'top 65%' } });
 
+  // saglik
+  gsap.from('.saglik__lead', { y: 40, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.saglik', start: 'top 70%' } });
+  gsap.from('.saglik__facts li', { y: 80, opacity: 0, stagger: 0.12, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: '.saglik__facts', start: 'top 85%' } });
+  const hundred = { v: 0 };
+  const pctEl100 = $('.js-pct100');
+  gsap.to(hundred, {
+    v: 100, duration: 2, ease: 'power2.out',
+    scrollTrigger: { trigger: '.saglik__facts', start: 'top 85%' },
+    onUpdate: () => (pctEl100.textContent = pct(hundred.v)),
+  });
+  gsap.fromTo('.saglik__mark', { yPercent: 20, rotation: -8 }, { yPercent: -20, rotation: 6, ease: 'none', scrollTrigger: { trigger: '.saglik', start: 'top bottom', end: 'bottom top', scrub: true } });
+
   // atolye text
   gsap.from('.atolye__text > *', { y: 50, opacity: 0, stagger: 0.1, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.atolye', start: 'top 65%' } });
 
@@ -324,7 +336,7 @@ mm.add({ desktop: '(min-width: 861px)', mobile: '(max-width: 860px)', reduce: '(
   gsap.from('.iletisim__row > *', { y: 40, opacity: 0, stagger: 0.12, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.iletisim__row', start: 'top 90%' } });
 
   // footer
-  gsap.from('.footer__logo', { yPercent: 30, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.footer', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+  gsap.from('.footer__lockup', { yPercent: 30, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.footer', start: 'top bottom', end: 'bottom bottom', scrub: true } });
 });
 }
 
