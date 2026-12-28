@@ -6,17 +6,21 @@ export type PlateForm = 'flat' | 'deep' | 'bowl';
 
 // Half-profiles (radius, height) from bottom centre, around the outside, over the rim, back to the inner centre.
 const PROFILES: Record<PlateForm, [number, number][]> = {
+  // each starts with a recessed base and a distinct foot ring, visible when the plate is turned over
   flat: [
-    [0, 0.03], [0.5, 0.03], [0.56, 0.005], [0.62, 0.005], [0.66, 0.04], [0.9, 0.07], [0.99, 0.13],
-    [1.0, 0.165], [0.975, 0.18], [0.945, 0.15], [0.9, 0.105], [0.6, 0.095], [0, 0.095],
+    [0, 0.05], [0.48, 0.05], [0.505, 0.03], [0.52, 0.004], [0.535, 0], [0.585, 0], [0.6, 0.004], [0.615, 0.03],
+    [0.64, 0.055], [0.9, 0.08], [0.99, 0.135],
+    [1.0, 0.17], [0.975, 0.185], [0.945, 0.155], [0.9, 0.115], [0.6, 0.105], [0, 0.105],
   ],
   deep: [
-    [0, 0.03], [0.36, 0.03], [0.4, 0.005], [0.46, 0.005], [0.5, 0.05], [0.78, 0.16], [0.95, 0.29],
-    [1.0, 0.33], [0.975, 0.345], [0.93, 0.3], [0.74, 0.17], [0.45, 0.1], [0, 0.095],
+    [0, 0.05], [0.34, 0.05], [0.365, 0.03], [0.38, 0.004], [0.395, 0], [0.445, 0], [0.46, 0.004], [0.475, 0.03],
+    [0.5, 0.065], [0.78, 0.17], [0.95, 0.295],
+    [1.0, 0.335], [0.975, 0.35], [0.93, 0.305], [0.74, 0.18], [0.45, 0.11], [0, 0.105],
   ],
   bowl: [
-    [0, 0.03], [0.26, 0.03], [0.29, 0.0], [0.34, 0.0], [0.38, 0.06], [0.6, 0.24], [0.74, 0.46],
-    [0.78, 0.6], [0.755, 0.615], [0.72, 0.47], [0.57, 0.27], [0.33, 0.13], [0, 0.11],
+    [0, 0.05], [0.24, 0.05], [0.262, 0.03], [0.276, 0.004], [0.29, 0], [0.335, 0], [0.35, 0.004], [0.364, 0.03],
+    [0.39, 0.075], [0.6, 0.25], [0.74, 0.465],
+    [0.78, 0.6], [0.755, 0.615], [0.72, 0.475], [0.57, 0.28], [0.33, 0.14], [0, 0.125],
   ],
 };
 
@@ -75,6 +79,11 @@ export function initPlate(canvas: HTMLCanvasElement, initialColor: string) {
   key.shadow.camera.right = key.shadow.camera.top = 2;
   scene.add(key);
 
+  const under = new THREE.DirectionalLight(0xfff1e6, 0.6);
+  under.position.set(-1.2, -2.5, 2);
+  scene.add(under);
+  scene.add(new THREE.HemisphereLight(0xfff6ee, 0xe9d8c4, 0.35));
+
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.ShadowMaterial({ opacity: 0.16 }));
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = -0.32;
@@ -109,7 +118,9 @@ export function initPlate(canvas: HTMLCanvasElement, initialColor: string) {
   let lastX = 0;
   let lastY = 0;
   let velY = 0.004;
-  let targetTilt = 0.18;
+  const TOP = 0.18;
+  const BASE = Math.PI + 0.5; // upside down, base tipped toward the camera
+  let targetTilt = TOP;
   canvas.style.touchAction = 'pan-y';
   canvas.addEventListener('pointerdown', (e) => {
     dragging = true;
@@ -123,8 +134,10 @@ export function initPlate(canvas: HTMLCanvasElement, initialColor: string) {
     const dy = e.clientY - lastY;
     lastX = e.clientX;
     lastY = e.clientY;
-    velY = dx * 0.008;
-    targetTilt = THREE.MathUtils.clamp(targetTilt + dy * 0.006, -0.35, 1.25);
+    // touch drags are short on phones: give them more turn per pixel
+    const k = e.pointerType === 'touch' ? 0.016 : 0.008;
+    velY = dx * k;
+    targetTilt = THREE.MathUtils.clamp(targetTilt + dy * 0.008, -0.4, Math.PI + 0.8);
   });
   const end = () => (dragging = false);
   canvas.addEventListener('pointerup', end);
@@ -163,6 +176,13 @@ export function initPlate(canvas: HTMLCanvasElement, initialColor: string) {
       const c = new THREE.Color(hex);
       gsap.to(material.color, { r: c.r, g: c.g, b: c.b, duration: 1.1, ease: 'power3.inOut' });
       velY += 0.12;
+    },
+    /** Turn the plate over to show its foot ring, or back. Returns true when the base is showing. */
+    toggleBase() {
+      const showBase = targetTilt < Math.PI / 2;
+      targetTilt = showBase ? BASE : TOP;
+      velY += 0.05;
+      return showBase;
     },
     setForm(next: PlateForm) {
       if (next === form) return;

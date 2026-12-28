@@ -24,6 +24,8 @@ const JS = {
   pigment: { tr: 'Pigment', en: 'Pigment' },
   doku: { tr: 'Doku', en: 'Texture' },
   porsuk: { tr: 'Porsuk', en: 'Badger' },
+  seeBase: { tr: 'Altını gör', en: 'See the base' },
+  seeTop: { tr: 'Üstünü gör', en: 'See the top' },
   title: { tr: 'Porcelity — TURKISH DELIGHT Serisi', en: 'Porcelity — TURKISH DELIGHT Series' },
   description: {
     tr: 'Rengini sırından değil, kendi bünyesinden alan porselen. Porcelity TURKISH DELIGHT renkli bünye koleksiyonu.',

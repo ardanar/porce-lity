@@ -6,7 +6,7 @@ import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
 import { initGallery } from './gallery';
 import { initMix } from './mix';
-import { applyLang, pct, resolveSwitchScroll, takeSwitchScroll } from './i18n';
+import { applyLang, pct, resolveSwitchScroll, t, takeSwitchScroll } from './i18n';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -252,10 +252,6 @@ mm.add({ desktop: '(min-width: 861px)', mobile: '(max-width: 860px)', reduce: '(
         rotate: 30, xPercent: -20, scale: 1, ease: 'none',
         scrollTrigger: { trigger: p, containerAnimation: horizontal, start: 'left right', end: 'right left', scrub: true },
       });
-      gsap.fromTo($('.kol__ghost', p), { xPercent: 20 }, {
-        xPercent: -20, ease: 'none',
-        scrollTrigger: { trigger: p, containerAnimation: horizontal, start: 'left right', end: 'right left', scrub: true },
-      });
       const deco = $$('.kol__swatch, .kol__band', p);
       if (deco.length) gsap.fromTo(deco, { xPercent: -30 }, {
         xPercent: 20, ease: 'none',
@@ -451,6 +447,12 @@ $$<HTMLButtonElement>('.atolye .swatches button').forEach((b) =>
     plateApi?.setColor(b.dataset.color!);
   }),
 );
+const flipLabel = $('.js-flip-label');
+flipLabel.textContent = t('seeBase');
+$('.js-flip').addEventListener('click', () => {
+  if (!plateApi) return;
+  flipLabel.textContent = plateApi.toggleBase() ? t('seeTop') : t('seeBase');
+});
 $$<HTMLButtonElement>('.forms button').forEach((b) =>
   b.addEventListener('click', () => {
     $$('.forms button').forEach((x) => x.classList.toggle('is-active', x === b));
