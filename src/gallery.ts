@@ -1,11 +1,11 @@
 import gsap from 'gsap';
 import { t } from './i18n';
 
-type Tile = { src: string; name: string; bg?: string; kind?: 'plate' | 'mark' };
+type Tile = { src: string; name: string; bg?: string; kind?: 'plate' | 'mark'; en?: boolean };
 
 const ITEMS: Tile[] = [
   { src: '/img/plate-gul.webp', name: 'Gül', bg: '#e9cfc9', kind: 'plate' },
-  { src: '/img/kapak-1.webp', name: 'Porcelity' },
+  { src: '/img/kapak-1.webp', name: 'Porcelity', en: true },
   { src: '/img/plate-mavi.webp', name: 'Mavi Rüya', bg: '#213e92', kind: 'plate' },
   { src: '/img/gul-powder.webp', name: t('pigment') },
   { src: '/img/plate-karadut.webp', name: 'Karadut', bg: '#3a3a3e', kind: 'plate' },
@@ -13,7 +13,7 @@ const ITEMS: Tile[] = [
   { src: '/img/plate-nar.webp', name: 'Nar', bg: '#8e3346', kind: 'plate' },
   { src: '/img/nar-texture.webp', name: t('doku') },
   { src: '/img/plate-fistik.webp', name: 'Fıstık', bg: '#3f4a33', kind: 'plate' },
-  { src: '/img/logo-badger.svg', name: 'Porce-lity', bg: '#e7a8b3', kind: 'mark' },
+  { src: '/img/logo-badger.svg', name: 'Porce-lity', bg: '#e7a8b3', kind: 'mark', en: true },
   { src: '/img/kapak-3.webp', name: 'Mavi Rüya' },
   { src: '/img/kapak-6.webp', name: 'Fıstık' },
 ];
@@ -31,7 +31,7 @@ export function initGallery(root: HTMLElement, onOpen: (src: string, name: strin
     const el = document.createElement('figure');
     el.className = 'gt' + (item.kind ? ` gt--${item.kind}` : '');
     if (item.bg) el.style.setProperty('--bg', item.bg);
-    el.innerHTML = `<img src="${item.src}" alt="${item.name}" loading="lazy" draggable="false" /><figcaption>${item.name}</figcaption>`;
+    el.innerHTML = `<img src="${item.src}" alt="${item.name}" loading="lazy" draggable="false" /><figcaption${item.en ? ' lang="en"' : ''}>${item.name}</figcaption>`;
     grid.appendChild(el);
     return { el, c, r, item };
   });

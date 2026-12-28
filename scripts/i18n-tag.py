@@ -8,7 +8,7 @@ TEXT = [
   ("Kesit", "Cross-section"), ("Koleksiyon", "Collection"), ("Galeri", "Gallery"),
   ("Atölye", "Studio"), ("Kapaklar", "Covers"), ("İletişim", "Contact"),
   # hero
-  ("Turkish Delight Serisi", "Turkish Delight Series"), ("Renkli Bünye Koleksiyonu", "Colour-Body Collection"),
+  ('<span lang="en">TURKISH DELIGHT</span> Serisi', '<span lang="en">TURKISH DELIGHT</span> Series'), ("Renkli Bünye Koleksiyonu", "Colour-Body Collection"),
   ("Rengini sırından değil, <em>kendi bünyesinden</em> alan porselen.", "Porcelain that takes its colour <em>from its own body</em>, not its glaze."),
   ("Koleksiyonu keşfet", "Explore the collection"),
   ("Beş renk.<br />Tek bir ilke.", "Five colours.<br />One principle."),
@@ -72,14 +72,14 @@ TEXT = [
   ("Bu yaklaşım sayesinde gıdayla temas eden yüzeyde dijital baskı ve renklendirici sır boyası kullanımına ihtiyaç duymuyoruz.",
    "This is why we need no digital prints or colouring glaze paints on the surface that touches food."),
   # kapaklar / hikaye
-  ("Turkish Delight <em>/ Serisi</em>", "Turkish Delight <em>/ Series</em>"),
+  ('<span lang="en">TURKISH DELIGHT</span> <em>/ Serisi</em>', '<span lang="en">TURKISH DELIGHT</span> <em>/ Series</em>'),
   ("Sofranıza geleni <em>önemsiyoruz.</em>", "We care about <em>what reaches your table.</em>"),
   ("Tabağınıza renk kattık. Sırına boya katmadık. Çünkü biz sizi, siz de sağlığınızı önemsiyoruz.",
    "We added colour to your plate, not paint to its glaze. Because we care about you, and you care about your health."),
   # iletisim / footer
   ("Bir sofra", "Let’s set"), ("<em>kuralım.</em>", "<em>a table.</em>"),
   ("E-posta", "Email"), ("Atölyeyi ziyaret et ↗", "Visit the studio ↗"), ("Seri", "Series"),
-  ("Turkish Delight / Serisi", "Turkish Delight / Series"),
+  ('<span lang="en">TURKISH DELIGHT</span> / Serisi', '<span lang="en">TURKISH DELIGHT</span> / Series'),
   ("Renkli bünye porselen", "Colour-body porcelain"), ("Yukarı ↑", "Top ↑"), ("Kapat ✕", "Close ✕"),
 ]
 

@@ -77,7 +77,11 @@ if (finePointer) {
     const hover = t.closest('a, button');
     cursor.classList.toggle('is-label', !!labelled);
     cursor.classList.toggle('is-hover', !labelled && !!hover);
-    if (labelled) label.textContent = labelled.dataset.cursor ?? '';
+    if (labelled) {
+      label.textContent = labelled.dataset.cursor ?? '';
+      // brand words are English: keep uppercase "I" undotted on the Turkish page
+      label.setAttribute('lang', labelled.dataset.cursorLang ?? document.documentElement.lang);
+    }
   });
 
   // magnetic elements

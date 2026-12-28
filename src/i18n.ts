@@ -24,10 +24,10 @@ const JS = {
   pigment: { tr: 'Pigment', en: 'Pigment' },
   doku: { tr: 'Doku', en: 'Texture' },
   porsuk: { tr: 'Porsuk', en: 'Badger' },
-  title: { tr: 'Porcelity — Turkish Delight Serisi', en: 'Porcelity — Turkish Delight Series' },
+  title: { tr: 'Porcelity — TURKISH DELIGHT Serisi', en: 'Porcelity — TURKISH DELIGHT Series' },
   description: {
-    tr: 'Rengini sırından değil, kendi bünyesinden alan porselen. Porcelity Turkish Delight renkli bünye koleksiyonu.',
-    en: 'Porcelain that takes its colour from its own body, not its glaze. The Porcelity Turkish Delight colour-body collection.',
+    tr: 'Rengini sırından değil, kendi bünyesinden alan porselen. Porcelity TURKISH DELIGHT renkli bünye koleksiyonu.',
+    en: 'Porcelain that takes its colour from its own body, not its glaze. The Porcelity TURKISH DELIGHT colour-body collection.',
   },
 } satisfies Record<string, Record<Lang, string>>;
 
