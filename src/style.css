@@ -43,7 +43,9 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.02; let
 .logo-m--emblem { --m: url(/img/emblem.png); aspect-ratio: 706 / 521; }
 
 /* split helpers */
-.line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+/* SplitText's mask clips each line: give it room for descenders (g, y) and italic overhang, taken back with negative margins */
+.line-mask { padding: 0 0.12em 0.24em; margin: 0 -0.12em -0.24em; }
+.line { display: block; }
 .line > span { display: inline-block; will-change: transform; }
 .word { display: inline-block; }
 .char { display: inline-block; will-change: transform; }

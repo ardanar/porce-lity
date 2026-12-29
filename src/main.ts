@@ -215,7 +215,7 @@ function intro() {
     })
     .to('.hero__frame', { clipPath: 'inset(0% 0 0 0 round 999px 999px 0 0)', duration: 1.8 }, '-=0.7')
     .to('.hero__frame img', { scale: 1.05, duration: 2.4 }, '<')
-    .from(heroTitle.lines, { yPercent: 110, duration: 1.4, stagger: 0.09 }, '<0.2')
+    .from(heroTitle.lines, { yPercent: 135, duration: 1.4, stagger: 0.09 }, '<0.2')
     .from('.hero__eyebrow span', { y: 20, opacity: 0, stagger: 0.1, duration: 1 }, '<0.2')
     .from('.hero__pill, .hero__meta > *', { y: 30, opacity: 0, stagger: 0.12, duration: 1.2 }, '<0.3')
     .from('.nav > *', { y: -30, opacity: 0, stagger: 0.06, duration: 1 }, '<')
@@ -397,7 +397,7 @@ mm.add({ desktop: '(min-width: 861px)', mobile: '(max-width: 860px)', reduce: '(
 
   // split-line headings (all except hero)
   lineSplits.slice(1).forEach((s) =>
-    gsap.from(s.lines, { yPercent: 110, stagger: 0.1, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: s.elements[0], start: 'top 85%' } }),
+    gsap.from(s.lines, { yPercent: 135, stagger: 0.1, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: s.elements[0], start: 'top 85%' } }),
   );
   gsap.from('.malzeme__text p, .hikaye__text p', { y: 30, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.1, scrollTrigger: { trigger: '.malzeme__text, .hikaye__text', start: 'top 75%' } });
 
