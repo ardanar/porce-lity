@@ -25,10 +25,10 @@ const PROFILES: Record<PlateForm, [number, number][]> = {
 };
 
 // inner radius of each foot ring: the back stamp sits inside it
-const FOOT_INNER: Record<PlateForm, number> = { flat: 0.48, deep: 0.34, bowl: 0.24 };
+export const FOOT_INNER: Record<PlateForm, number> = { flat: 0.48, deep: 0.34, bowl: 0.24 };
 
 /** Debossed back stamp (no ink): the emblem drives a bump map and a slightly darker tone. */
-function stampTextures(onReady: (map: THREE.Texture, bump: THREE.Texture) => void) {
+export function stampTextures(onReady: (map: THREE.Texture, bump: THREE.Texture) => void) {
   const img = new Image();
   img.onload = () => {
     const size = 512;
@@ -62,11 +62,15 @@ function stampTextures(onReady: (map: THREE.Texture, bump: THREE.Texture) => voi
   img.src = '/img/emblem.png';
 }
 
-function buildGeometry(form: PlateForm) {
+/** The smoothed half-profile that the lathe turns into a plate. */
+export function plateProfile(form: PlateForm) {
   const pts = PROFILES[form].map(([x, y]) => new THREE.Vector3(x, y, 0));
   const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal', 0.5);
-  const profile = curve.getPoints(160).map((p) => new THREE.Vector2(Math.max(0, p.x), p.y));
-  const geo = new THREE.LatheGeometry(profile, 160);
+  return curve.getPoints(160).map((p) => new THREE.Vector2(Math.max(0, p.x), p.y));
+}
+
+export function buildGeometry(form: PlateForm) {
+  const geo = new THREE.LatheGeometry(plateProfile(form), 160);
   geo.computeVertexNormals();
   geo.center();
   return geo;
